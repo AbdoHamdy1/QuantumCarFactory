@@ -1,0 +1,47 @@
+public class Car {
+    private Engine engine;
+    private int speed = 0;
+
+    public Car(Engine engine) {
+        this.engine = engine;
+    }
+    public int getSpeed() {
+        return speed;
+    }
+    public void start() {
+        speed = 0;
+        engine.updateSpeed(speed);
+        System.out.println("Car started");
+    }
+
+    public void stop() {
+        speed = 0;
+        engine.updateSpeed(speed);
+        System.out.println("Car stopped");
+    }
+
+   public void accelerate() {
+        if (speed < 200) {
+        speed += 20;
+        if (speed > 200) speed = 200;
+
+        engine.updateSpeed(speed);
+        System.out.println("Speed: " + speed);
+    }
+    }
+
+    public void brake() {
+        if (speed > 0) {
+        speed -= 20;
+        if (speed < 0) speed = 0;
+
+        engine.updateSpeed(speed);
+        System.out.println("Speed: " + speed);
+    }
+    }
+
+    public void changeEngine(Engine newEngine) {
+    this.engine = newEngine;
+    engine.updateSpeed(this.speed);
+    }
+}
